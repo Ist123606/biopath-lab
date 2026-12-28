@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioPath Analytics Lab</title>
+<meta name="claude:search" content="A personal academic website for a researcher in microbiology, immunoinformatics and disease burden. Visitors read a short profile, browse research themes, and search and filter a publication list. Deep teal pages with coral accents and a drawn bacterium with vaccine epitopes; similar to a faculty homepage or academic portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1f20);--deep:#0b3b3c;--deep2:#082b2c;--ink:light-dark(#10292a,#e6f1ef);--mute:light-dark(#4d6a69,#9dbab7);--line:light-dark(#d7e6e3,#1f4243);--card:light-dark(#f2f8f6,#10302f);--acc:#ff6b4a;--mint:#9be3cf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:72px 0}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep2);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:center;height:56px;border-top:1px solid #1f4d4c}
+nav .links{display:flex;gap:26px;font-size:15.5px;font-weight:500;white-space:nowrap;max-width:100%}
+nav .links a{flex:none;text-decoration:none;opacity:.85;padding:8px 0}
+nav .links a:hover,nav .links a:focus-visible{opacity:1;color:var(--mint)}
+@media(max-width:900px){nav .wrap{justify-content:flex-start}nav .links{gap:18px}}
+.brand{background:var(--deep2);color:#fff;text-align:center;padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,44px)}
+.brand h1{font-family:Sora;font-weight:800;font-size:clamp(46px,9.5vw,132px);line-height:1;letter-spacing:-.03em;color:#fff}
+.brand h1 em{font-style:normal;color:var(--mint)}
+.brand p{margin:18px 0 0;font-weight:600;font-size:clamp(13px,1.6vw,18px);color:var(--acc);letter-spacing:.16em;text-transform:uppercase}
+</style>
+<div class="brand"><div class="wrap"><h1><em>BioPath</em> Analytics Lab</h1><p>Bioinformatics · Pathogens · Health Analytics</p></div></div>
+<nav><div class="wrap"><div class="links scroll"><a href="#about">About</a><a href="#mission">Mission</a><a href="#research">Research</a><a href="#career">Career</a><a href="#teaching">Teaching</a><a href="#students">Students</a><a href="#service">Recognition</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{background:var(--deep);color:#eaf6f3;padding:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(78vh,640px);padding-top:48px;padding-bottom:48px}
+.hero .pi{font-size:clamp(28px,3.6vw,40px);color:#fff;margin:0}
+.id{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.id img{width:clamp(80px,9vw,104px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--mint);box-shadow:0 0 0 6px #0e4a4a;flex:none}
+.lab{margin:0 0 26px;font-family:Sora;font-weight:800;font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.025em;color:#fff}.lab em{font-style:normal;color:var(--mint)}.lab small{display:block;margin-top:14px;font-family:Inter;font-weight:600;font-size:clamp(13px,1.4vw,16px);color:var(--acc);letter-spacing:.14em;text-transform:uppercase}
+.hero .role{font-size:19px;margin:16px 0 6px;color:var(--mint);font-weight:600}
+.hero p{max-width:60ch;color:#cfe5e0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.tags span{border:1px solid #2f6a68;border-radius:99px;padding:5px 13px;font-size:14px}
+.tags .hl{background:var(--acc);border-color:var(--acc);color:#1b0c07;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--acc);color:#1b0c07}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #4a8a87}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.art{order:-1;max-width:440px}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="id"><img src="photo.jpg" alt="Portrait of Dr. Sajjad Ahmad" width="120" height="120"><h2 class="pi">Dr. Sajjad Ahmad<span style="display:block;font-family:Inter;font-size:15px;font-weight:500;color:var(--mint);margin-top:6px;letter-spacing:.04em">PRINCIPAL INVESTIGATOR</span></h2></div>
+    <div class="role">Assistant Professor of Bioinformatics, Medical Microbiology &amp; Biotechnology<br>Institute of Space Technology, Islamabad</div>
+    <p>I design vaccines and drugs against infectious disease with computation, from subtractive proteomics and immunoinformatics to molecular dynamics and machine learning, and contribute to global estimates of disease burden.</p>
+    <div class="tags"><span class="hl">World's Top 2% Scientist, 2022–2025</span><span>HEC-approved PhD supervisor</span><span>Vaccine design</span><span>Drug discovery</span><span>AI in biology</span></div>
+    <div class="btns"><a class="btn" href="#publications">See publications</a><a class="btn ghost" href="https://scholar.google.com.pk/citations?user=7fomI2kAAAAJ&hl=en">Google Scholar</a></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 440 400">
+      <defs><radialGradient id="g" cx=".4" cy=".35"><stop offset="0" stop-color="#3fa596"/><stop offset="1" stop-color="#14605c"/></radialGradient></defs>
+      <circle cx="220" cy="200" r="190" fill="#0e4a4a"/>
+      <g transform="rotate(-18 220 200)">
+        <path d="M110 200c0-48 30-78 70-78h80c40 0 70 30 70 78s-30 78-70 78h-80c-40 0-70-30-70-78z" fill="url(#g)" stroke="#9be3cf" stroke-width="3"/>
+        <path d="M150 200c0-22 14-36 32-36h76c18 0 32 14 32 36s-14 36-32 36h-76c-18 0-32-14-32-36z" fill="none" stroke="#9be3cf" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 7"/>
+        <g stroke="#9be3cf" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path d="M110 200c-20-6-30 8-48 2"/><path d="M330 200c20 6 28-10 46-4"/><path d="M160 125c-6-18-22-20-26-38"/><path d="M270 278c8 18 24 18 30 36"/>
+        </g>
+        <g fill="#ff6b4a"><circle cx="150" cy="135" r="9"/><circle cx="205" cy="121" r="9"/><circle cx="262" cy="123" r="9"/><circle cx="318" cy="160" r="9"/><circle cx="322" cy="238" r="9"/><circle cx="240" cy="279" r="9"/><circle cx="178" cy="279" r="9"/><circle cx="120" cy="246" r="9"/></g>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="13" fill="#eaf6f3">
+        <path d="M352 70l-30 38" stroke="#ff6b4a" stroke-width="1.5"/><text x="300" y="60">surface epitopes</text>
+        <path d="M86 336l38-40" stroke="#9be3cf" stroke-width="1.5"/><text x="30" y="352">bacterial pathogen</text>
+      </g>
+      <g transform="translate(300 300)">
+        <rect x="-6" y="-12" width="128" height="34" rx="17" fill="#082b2c" stroke="#2f6a68"/>
+        <g fill="#ff6b4a"><circle cx="14" cy="5" r="7"/><circle cx="52" cy="5" r="7"/><circle cx="90" cy="5" r="7"/></g>
+        <g stroke="#9be3cf" stroke-width="2"><path d="M21 5h24M59 5h24"/></g>
+        <text x="-4" y="42" font-family="Inter,sans-serif" font-size="13" fill="#eaf6f3">multi-epitope vaccine</text>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<style>
+.stats{background:var(--deep2);color:#fff;padding:28px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stats div div{font-family:Sora;font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--mint)}
+.stats small{font-size:14px;color:#b9d3cf}
+@media(max-width:640px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="stats"><div class="wrap">
+  <div><div>55,888</div><small>citations</small></div>
+  <div><div>68</div><small>h-index</small></div>
+  <div><div>234</div><small>i10-index</small></div>
+  <div><div>380+</div><small>publications</small></div>
+</div></div>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.about p{font-size:17px;max-width:65ch}
+.facts{display:grid;gap:14px;align-content:start}
+.facts div{border-left:4px solid var(--acc);padding:6px 0 6px 16px}
+.facts b{display:block;font-family:Sora;font-size:18px}
+.facts span{color:var(--mute);font-size:15px}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="about" id="about"><div class="wrap">
+  <div>
+    <h2>About</h2>
+    <p>I lead the <b>BioPath Analytics Lab</b>, which brings together bioinformatics, microbiology and disease-burden research. I am a bioinformatician and medical microbiologist with more than eight years of teaching and research in Pakistan, the United States, Lebanon and China. I joined the Institute of Space Technology, Islamabad, as Assistant Professor in September 2026, after serving as Associate Professor at Abasyn University, Peshawar, and as Editor-in-Chief of the Abasyn Journal of Life Sciences.</p>
+    <p>My work centres on computer-aided drug and vaccine design, molecular dynamics, genomic data analysis and AI tools for biology. I trained in Bioinformatics (PhD) and Microbiology (MPhil) at Quaid-i-Azam University, was a Visiting Research Fellow at Harvard Medical School, and completed postdoctoral work at Shanghai Jiao Tong University. As a Global Burden of Disease collaborator, I also contribute to worldwide estimates of infectious and chronic disease.</p>
+  </div>
+  <div class="facts">
+    <div><b>Recognised</b><span>Stanford/Elsevier World's Top 2% Scientists, four years running (2022–2025)</span></div>
+    <div><b>Mentoring</b><span>2 PhD students co-supervised, 56+ MPhil and 17 BS students supervised</span></div>
+    <div><b>Editor</b><span>Editor-in-Chief, Abasyn Journal of Life Sciences; Academic Editor, PLOS ONE</span></div>
+    <div><b>International</b><span>Harvard Medical School, Lebanese American University, Shanghai Jiao Tong University</span></div>
+  </div>
+</div></section>
+
+
+<style>
+.mission{background:var(--deep);color:#eaf6f3}
+.mission h2{color:#fff}
+.mission .tagline{font-family:Sora;font-size:clamp(20px,2.6vw,28px);color:var(--mint);margin:0 0 28px;max-width:40ch;line-height:1.3}
+.mv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;margin-bottom:40px}
+.mv h3{font-size:20px;color:#fff;margin-bottom:8px}
+.mv p{margin:0;color:#cfe5e0;max-width:60ch}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;border-top:1px solid #2f6a68;padding-top:28px}
+.vals b{display:block;font-family:Sora;color:#fff;margin-bottom:4px}
+.vals span{color:#b9d3cf;font-size:15px}
+</style>
+<section class="mission" id="mission"><div class="wrap">
+  <h2>BioPath Analytics Lab</h2>
+  <p class="tagline">From pathogen genomes to global health, through computation.</p>
+  <div class="mv">
+    <div><h3>Our mission</h3><p>We use bioinformatics, molecular modelling and artificial intelligence to understand infectious and chronic disease. We find new targets in pathogen genomes, design candidate vaccines and drugs, and measure how disease affects populations in Pakistan and worldwide. We also train the next generation of computational life scientists.</p></div>
+    <div><h3>Our vision</h3><p>We want to be a leading centre for computational microbiology and health analytics in South Asia. Our goal is to shorten the path from genomic data to vaccines, medicines and health policy that improve lives.</p></div>
+  </div>
+  <div class="vals">
+    <div><b>Rigour</b><span>Reproducible methods and validated predictions, checked against experiment wherever we can.</span></div>
+    <div><b>Open science</b><span>Free databases, web servers and tools for the research community.</span></div>
+    <div><b>Collaboration</b><span>Partnerships with wet labs, clinicians and the Global Burden of Disease network.</span></div>
+    <div><b>Mentorship</b><span>Hands-on training for BS, MPhil and PhD students in modern computational biology.</span></div>
+    <div><b>Impact</b><span>Research aimed at antimicrobial resistance and other urgent health priorities.</span></div>
+  </div>
+</div></section>
+
+<style>
+.research{background:var(--card)}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;margin-top:28px}
+.theme{background:var(--bg);border-radius:16px;padding:24px;border:1px solid var(--line)}
+.theme h3{font-size:20px;margin:14px 0 8px}
+.theme p{margin:0;color:var(--mute);font-size:15.5px}
+.theme svg{width:56px;height:56px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;align-items:center}
+.flow span{background:var(--deep);color:#fff;border-radius:10px;padding:10px 14px;font-size:14.5px;font-weight:500}
+.flow i{color:var(--acc);font-style:normal;font-weight:700}
+.lead{max-width:65ch;color:var(--mute);font-size:17px;margin:0}
+</style>
+<section class="research" id="research"><div class="wrap">
+  <h2>Research</h2>
+  <p class="lead">Five connected lines of work, from finding a target in a pathogen's proteome to measuring what that pathogen costs the world.</p>
+  <div class="themes">
+    <div class="theme"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#0b3b3c"/><g fill="#ff6b4a"><circle cx="16" cy="28" r="5"/><circle cx="28" cy="28" r="5"/><circle cx="40" cy="28" r="5"/></g><path d="M21 28h2M33 28h2" stroke="#9be3cf" stroke-width="2"/></svg><h3>Immunoinformatics and vaccines</h3><p>Reverse vaccinology and epitope mapping to build multi-epitope subunit vaccines, checked by immune simulation and in silico cloning.</p></div>
+    <div class="theme"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#0b3b3c"/><path d="M14 36c6-14 22-18 28-8" stroke="#9be3cf" stroke-width="3" fill="none"/><path d="M24 22l6 6-6 6-6-6z" fill="#ff6b4a"/></svg><h3>Structure-based drug discovery</h3><p>Docking, molecular dynamics and binding free-energy estimates to rank natural and synthetic compounds against viral and bacterial proteins.</p></div>
+    <div class="theme"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#0b3b3c"/><rect x="14" y="21" width="28" height="14" rx="7" fill="#3fa596"/><path d="M12 14l32 28" stroke="#ff6b4a" stroke-width="3"/></svg><h3>Antimicrobial resistance</h3><p>Subtractive and core proteomics of multidrug-resistant bacteria to find essential, non-human-homologous drug targets.</p></div>
+    <div class="theme"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#0b3b3c"/><circle cx="28" cy="28" r="14" fill="none" stroke="#9be3cf" stroke-width="2"/><path d="M14 28h28M28 14c-7 8-7 20 0 28M28 14c7 8 7 20 0 28" stroke="#9be3cf" stroke-width="1.5" fill="none"/><circle cx="35" cy="22" r="4" fill="#ff6b4a"/></svg><h3>Global burden of disease</h3><p>Collaborator in the GBD Study, covering antimicrobial resistance, bacterial pathogens, diabetes, cancer, neurological disease and health in Pakistan.</p></div>
+    <div class="theme"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#0b3b3c"/><g stroke="#9be3cf" stroke-width="2"><path d="M16 18l12 10 12-10M16 38l12-10 12 10"/></g><g fill="#ff6b4a"><circle cx="16" cy="18" r="4"/><circle cx="40" cy="18" r="4"/><circle cx="28" cy="28" r="5"/><circle cx="16" cy="38" r="4"/><circle cx="40" cy="38" r="4"/></g></svg><h3>Genomics, AI and databases</h3><p>Genome assembly, pan-genomics and metagenomics, plus machine-learning web servers and databases such as PAKBAC-GENODB and PepTox.</p></div>
+  </div>
+  <div class="flow" aria-label="Typical vaccine design pipeline"><span>Pathogen proteome</span><i>→</i><span>Subtractive proteomics</span><i>→</i><span>Epitope prediction</span><i>→</i><span>Vaccine construct</span><i>→</i><span>Docking and MD</span><i>→</i><span>Immune simulation</span></div>
+</div></section>
+
+<style>
+.career .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+.tl{list-style:none;margin:20px 0 0;padding:0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl li.now::before{background:var(--acc)}
+.tl b{display:block;font-family:Sora;font-size:17px;line-height:1.3}
+.tl .w{font-weight:500}
+.tl small{color:var(--mute);font-size:14px;display:block}
+.tl p{margin:4px 0 0;color:var(--mute);font-size:15px}
+h3.sub{font-size:22px}
+@media(max-width:820px){.career .wrap{grid-template-columns:1fr}}
+</style>
+<section class="career" id="career"><div class="wrap">
+  <div><h2>Career</h2><ul class="tl" id="exp"></ul></div>
+  <div><h3 class="sub">Education</h3><ul class="tl" id="edu"></ul></div>
+</div></section>
+
+<style>
+.teaching{background:var(--card)}
+.tc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:26px}
+.tc>div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px}
+.tc small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.tc h3{font-size:20px;line-height:1.25}
+.tc ol{list-style:none;counter-reset:c;margin:16px 0 0;padding:0}
+.tc li{counter-increment:c;display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.tc li::before{content:counter(c);color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<section class="teaching" id="teaching"><div class="wrap">
+  <h2>Courses taught</h2>
+  <p class="lead">Teaching across undergraduate, master's and doctoral programmes.</p>
+  <div class="tc">
+    <div><small>Undergraduate</small><h3>BS Biotechnology / BS Microbiology</h3><ol><li>Medical Microbiology</li><li>Medical Virology</li><li>Antimicrobial Therapeutics</li><li>Introduction to Bioinformatics</li><li>Food Microbiology</li><li>Genetic Engineering</li><li>Research Methodology</li><li>Parasitology</li><li>Biochemistry-I</li><li>Biochemistry-II</li></ol></div>
+    <div><small>Master's</small><h3>MS Biotechnology</h3><ol><li>Advances in Bioinformatics</li><li>Advanced Research Methods in Biotechnology</li><li>Computational Drug Discovery</li><li>Molecular Dynamics Simulations</li><li>AI and Machine Learning in Biotechnology</li><li>Molecular Diagnostics and Genomics</li><li>Microbial Genomics and Comparative Genomics</li><li>Vaccine Development</li></ol></div>
+    <div><small>Doctoral</small><h3>PhD Biotechnology</h3><ol><li>Bioinformatics, AI, and Computational Biology</li><li>Advanced Computational Biology</li><li>AI-Driven Drug Discovery</li><li>Advanced Genomics and Multi-Omics Analysis</li><li>Molecular Modelling and Molecular Dynamics Simulations</li></ol></div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.tabs button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tabs button span{font-weight:500;opacity:.7;margin-left:6px}
+.tabs :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.sc{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.sc img{width:132px;height:132px;border-radius:14px;object-fit:cover;border:3px solid var(--mint)}
+.sc h3{font-size:21px}
+.sc .dp{color:var(--acc);font-weight:600;font-size:15px;margin:4px 0 2px}
+.sc .rg{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.sc dl{margin:14px 0 0;display:grid;gap:12px}
+.sc dt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sc dd{margin:2px 0 0;font-size:15.5px;line-height:1.5}
+.sc dd.cur{border-left:3px solid var(--acc);padding-left:12px}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:32px;color:var(--mute);text-align:center}
+@media(max-width:560px){.sc{grid-template-columns:1fr}.sc img{width:104px;height:104px}}
+</style>
+<section class="students" id="students"><div class="wrap">
+  <h2>Research students</h2>
+  <p class="lead">The people doing the work in BioPath Analytics Lab, from undergraduate projects to doctoral research.</p>
+  <div class="tabs" role="tablist" aria-label="Student level" id="stabs"></div>
+  <div id="spanel" role="tabpanel"></div>
+</div></section>
+
+<style>
+.service{background:var(--card)}
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:26px}
+.sv>div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px}
+.sv h3{font-size:19px;margin-bottom:10px}
+.sv ul{margin:0;padding-left:18px}
+.sv li{margin:6px 0;font-size:15.5px}
+.sv li span{color:var(--mute)}
+.sup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.sup div{font-family:Sora;font-size:34px;font-weight:700;color:var(--acc);line-height:1}
+.sup small{display:block;font-family:Inter;font-size:14px;font-weight:400;color:var(--mute);margin-top:6px}
+</style>
+<section class="service" id="service"><div class="wrap">
+  <h2>Recognition and service</h2>
+  <div class="sv">
+    <div><h3>Awards</h3><ul>
+      <li>World's Top 2% Scientists, Stanford University / Elsevier <span>2022, 2023, 2024, 2025</span></li>
+      <li>Best Researcher Award, Abasyn University <span>2021–2025</span></li>
+      <li>HEC IRSIP grant for visiting fellowship at Harvard Medical School</li>
+      <li>HEC-approved PhD supervisor</li>
+    </ul></div>
+    <div><h3>Editorial roles</h3><ul>
+      <li>Editor-in-Chief, Abasyn Journal of Life Sciences</li>
+      <li>Academic Editor, PLOS ONE</li>
+      <li>Review Editor, Springer Nature Microbiology</li>
+      <li>Editorial board: Journal of Extracellular Vesicles, World Journal of Virology, Frontiers in Bioinformatics, AI in Gastroenterology</li>
+      <li>Topic and guest editor for Frontiers in Immunology, Frontiers in Microbiology, Frontiers in Pharmacology, MDPI Vaccines and Journal of Oncology</li>
+    </ul></div>
+    <div><h3>Reviewing</h3><ul>
+      <li>Reviewer for 60+ journals, including The Lancet family, JAMA Oncology, Scientific Reports and iScience</li>
+      <li>Grant reviewer for UK Research and Innovation and the Swiss National Science Foundation</li>
+      <li>Member of the Royal Society of Chemistry, American Society for Microbiology and American Chemical Society</li>
+    </ul></div>
+    <div><h3>Supervision</h3>
+      <div class="sup"><div>2<small>PhD co-supervised</small></div><div>56+<small>MPhil supervised</small></div><div>17<small>BS supervised</small></div></div>
+      <p style="color:var(--mute);font-size:15px;margin:16px 0 0">Theses on computational vaccine design, drug targets, antimicrobial resistance, pan-genomics, cancer biomarkers and infectious disease genomics.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:26px 0 56px}
+.feat a{display:block;text-decoration:none;border-radius:16px;padding:22px;background:var(--deep);color:#eaf6f3}
+.feat a:hover,.feat a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.feat h3{font-size:17px;line-height:1.3;color:#fff;margin:8px 0}
+.feat .n{font-family:Sora;font-size:30px;color:var(--mint);font-weight:700}
+.feat small{color:#b9d3cf;font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.ctrl input{flex:1 1 240px;font:inherit;font-size:16px;min-height:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.ctrl button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b0c07;font-weight:600}
+.ctrl :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#count{color:var(--mute);font-size:14px;margin-bottom:6px}
+#list{list-style:none;padding:0;margin:0}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+#list a{font-weight:600;text-decoration:none}
+#list a:hover{color:var(--acc)}
+#list .m{color:var(--mute);font-size:14.5px}
+#list .c{text-align:right;font-family:Sora;font-weight:700;white-space:nowrap}
+#list .c small{display:block;font-family:Inter;font-weight:400;color:var(--mute);font-size:13px}
+.me{color:var(--acc);font-weight:600}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.rec{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 32px}
+.rec li{padding:12px 0;border-bottom:1px solid var(--line)}
+.rec a{font-weight:600;text-decoration:none}
+.rec a:hover{color:var(--acc)}
+.rec small{display:block;color:var(--mute);font-size:14px}
+</style>
+<section id="publications"><div class="wrap">
+  <h2>Publications</h2>
+  <p class="lead">Selected work where I am first or a core author, followed by a searchable list.</p>
+  <div class="feat" id="feat"></div>
+  <h3 class="sub">Recent work, 2026–2027</h3>
+  <ul class="rec" id="rec"></ul>
+  <h3 class="sub" style="margin-top:48px">Most cited</h3>
+  <div class="ctrl" role="group" aria-label="Filter publications">
+    <input id="q" type="search" placeholder="Search title, journal or author" aria-label="Search publications">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="vac" aria-pressed="false">Vaccines</button>
+    <button data-f="drug" aria-pressed="false">Drug discovery</button>
+    <button data-f="gbd" aria-pressed="false">Disease burden</button>
+  </div>
+  <div id="count"></div>
+  <ul id="list"></ul>
+  <p class="note">Citation counts from Google Scholar, December 2026. This list shows a selection; the full record of 380+ papers is on <a href="https://scholar.google.com.pk/citations?user=7fomI2kAAAAJ&hl=en">Google Scholar</a> and <a href="https://orcid.org/0000-0003-0754-1742">ORCID</a>.</p>
+</div></section>
+
+<style>
+.talks{background:var(--card)}
+.tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:24px}
+.tk div{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:18px 20px}
+.tk small{color:var(--mute);font-size:14px;display:block}
+.tk b{display:block;margin:6px 0;line-height:1.35}
+</style>
+<section class="talks" id="talks"><div class="wrap">
+  <h2>Talks and conferences, 2026</h2>
+  <div class="tk" id="tk"></div>
+</div></section>
+
+<style>
+.contact{background:var(--deep);color:#eaf6f3}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{color:#fff}
+.contact p{color:#cfe5e0;max-width:55ch}
+.cl{display:grid;gap:12px}
+.cl a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px;padding:0 20px;border-radius:12px;background:var(--deep2);text-decoration:none;border:1px solid #2f6a68}
+.cl a:hover,.cl a:focus-visible{border-color:var(--acc)}
+.cl span{color:var(--mint);font-size:14px;text-align:right}
+.mail{font-family:Sora;font-size:clamp(18px,2.4vw,24px);color:var(--mint);overflow-wrap:anywhere}
+footer{background:var(--deep2);color:#9dbab7;font-size:14px;padding:22px 0}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Get in touch</h2>
+    <p>I welcome collaborations on vaccine design, computational drug discovery, AI for biology and antimicrobial resistance, and enquiries from prospective MPhil and PhD students.</p>
+    <p><a class="mail" href="mailto:sajjad.ahmad@ist.edu.pk">sajjad.ahmad@ist.edu.pk</a><br><span style="color:#9dbab7;font-size:14px">Institute of Space Technology, Islamabad, Pakistan</span></p>
+    <p style="font-size:14px;color:#9dbab7">Scopus ID 57218961022 · Web of Science ID ABG-7863-2020</p>
+  </div>
+  <div class="cl">
+    <a href="https://scholar.google.com.pk/citations?user=7fomI2kAAAAJ&hl=en">Google Scholar <span>Citations →</span></a>
+    <a href="https://orcid.org/0000-0003-0754-1742">ORCID <span>0000-0003-0754-1742 →</span></a>
+    <a href="https://www.researchgate.net/profile/Sajjad_Ahmad10">ResearchGate <span>Papers →</span></a>
+    <a href="https://loop.frontiersin.org/people/1079612/overview">Frontiers Loop <span>Editor profile →</span></a>
+    <a href="https://ajlifesciences.com/">Abasyn Journal of Life Sciences <span>Editor-in-Chief →</span></a>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 BioPath Analytics Lab · Dr. Sajjad Ahmad · Institute of Space Technology, Islamabad</div></footer>
+
+<script>
+{
+const P=[
+["In silico methods and tools for drug discovery","B Shaker, S Ahmad, J Lee, C Jung, D Na","Computers in Biology and Medicine 137, 104851",2021,814,"drug"],
+["Stilbene-based natural compounds as promising drug candidates against COVID-19","HM Wahedi, S Ahmad, SW Abbasi","Journal of Biomolecular Structure and Dynamics 39 (9), 3225-3234",2021,301,"drug"],
+["Molecular docking, simulation and MM-PBSA studies of Nigella sativa compounds: a computational quest to identify potential natural antiviral for COVID-19 treatment","S Ahmad, HW Abbasi, S Shahid, S Gul, SW Abbasi","Journal of Biomolecular Structure and Dynamics 39 (12), 4225-4233",2021,197,"drug"],
+["Designing multi-epitope vaccine against Staphylococcus aureus by employing subtractive proteomics, reverse vaccinology and immuno-informatics approaches","MT ul Qamar, S Ahmad, I Fatima, F Ahmad, F Shahid, A Naz, SW Abbasi, …","Computers in Biology and Medicine 132, 104389",2021,153,"vac"],
+["Towards a peptide-based vaccine against Shigella sonnei: a subtractive reverse vaccinology based approach","S Baseer, S Ahmad, KE Ranaghan, SS Azam","Biologicals 50, 87-99",2017,113,"vac"],
+["Binding mode analysis, dynamic simulation and binding free energy calculations of the MurF ligase from Acinetobacter baumannii","S Ahmad, S Raza, R Uddin, SS Azam","Journal of Molecular Graphics and Modelling 77, 72-85",2017,111,"drug"],
+["Immunogenomics guided design of immunomodulatory multi-epitope subunit vaccine against the SARS-CoV-2 new variants","A Khan, S Khan, S Saleem, N Nizam-Uddin, A Mohammad, T Khan, …","Computers in Biology and Medicine 133, 104420",2021,97,"vac"],
+["Molecular docking and simulation studies of antidiabetic agents devised from hypoglycemic polypeptide-P of Momordica charantia","R Arif, S Ahmad, G Mustafa, HS Mahrosh, M Ali, M Tahir ul Qamar, …","BioMed Research International 2021, 5561129",2021,87,"drug"],
+["Synthesis, antimicrobial, anticancer activities, PASS prediction, molecular docking, molecular dynamics and pharmacokinetic studies of designed methyl α-D-glucopyranoside esters","S Islam, MA Hosen, S Ahmad, MT ul Qamar, S Dey, I Hasan, Y Fujii, …","Journal of Molecular Structure 1260, 132761",2022,86,"drug"],
+["In silico design and immunoinformatics analysis of a universal multi-epitope vaccine against monkeypox virus","S Sanami, S Nazarian, S Ahmad, E Raeisi, M Tahir ul Qamar, …","PLOS ONE 18 (5), e0286224",2023,82,"vac"],
+["Combating tigecycline resistant Acinetobacter baumannii: a leap forward towards multi-epitope based vaccine discovery","S Ahmad, KE Ranaghan, SS Azam","European Journal of Pharmaceutical Sciences 132, 1-17",2019,81,"vac"],
+["Immunoinformatics characterization of SARS-CoV-2 spike glycoprotein for prioritization of epitope based multivalent peptide vaccine","S Ismail, S Ahmad, SS Azam","Journal of Molecular Liquids 314, 113612",2020,79,"vac"],
+["Potential SARS-CoV-2 RdRp inhibitors of cytidine derivatives: molecular docking, molecular dynamic simulations, ADMET, and POM analyses","SMA Kawsar, MA Hosen, S Ahmad, Y El Bakri, H Laaroussi, …","PLOS ONE 17 (11), e0273256",2022,77,"drug"],
+["Vaccinomics to design a novel single chimeric subunit vaccine for broad-spectrum immunological applications targeting nosocomial Enterobacteriaceae pathogens","S Ismail, S Ahmad, SS Azam","European Journal of Pharmaceutical Sciences 146, 105258",2020,76,"vac"],
+["Designing a multi-epitope vaccine against Chlamydia trachomatis by employing integrated core proteomics, immuno-informatics and in silico approaches","S Aslam, S Ahmad, F Noor, UA Ashfaq, F Shahid, A Rehman, …","Biology 10 (10), 997",2021,73,"vac"],
+["Identification of plausible drug targets by investigating the druggable genome of MDR Staphylococcus epidermidis","G Sanober, S Ahmad, SS Azam","Gene Reports 7, 147-153",2017,70,"drug"],
+["Designing a recombinant vaccine against Providencia rettgeri using immunoinformatics approach","S Gul, S Ahmad, A Ullah, S Ismail, M Khurram, M Tahir ul Qamar, …","Vaccines 10 (2), 189",2022,65,"vac"],
+["Integrated core proteomics, subtractive proteomics, and immunoinformatics investigation to unveil a potential multi-epitope vaccine against schistosomiasis","A Rehman, S Ahmad, F Shahid, A Albutti, ASS Alwashmi, MA Aljasir, …","Vaccines 9 (6), 658",2021,65,"vac"],
+["Development of a novel multi-epitope vaccine against Crimean-Congo hemorrhagic fever virus","M Tahir ul Qamar, S Ismail, S Ahmad, MU Mirza, SW Abbasi, UA Ashfaq, …","Frontiers in Immunology 12, 669812",2021,63,"vac"],
+["In silico design of a novel multi-epitope vaccine against HCV infection through immunoinformatics approaches","S Ahmad, FM Demneh, B Rehman, TN Almanaa, N Akhtar, …","International Journal of Biological Macromolecules 267, 131517",2024,61,"vac"],
+["Vaccinomics to design a multi-epitopes vaccine for Acinetobacter baumannii","A Albutti, A Ullah, S Ismail, S Ahmad, A Naz, M Khurram, M ul Haq, …","International Journal of Environmental Research and Public Health 19 (9), 5568",2022,60,"vac"],
+["Pan-vaccinomics approach towards a universal vaccine candidate against WHO priority pathogens to address growing global antibiotic resistance","S Ismail, F Shahid, A Khan, S Bhatti, S Ahmad, A Naz, A Almatroudi, …","Computers in Biology and Medicine 136, 104705",2021,59,"vac"],
+["Design of a novel multi epitope-based vaccine for pandemic coronavirus disease (COVID-19) by vaccinomics and probable prevention strategy against avenging zoonotics","S Ahmad, A Navid, R Farid, G Abbas, F Ahmad, N Zaman, N Parvaiz, …","European Journal of Pharmaceutical Sciences 151, 105387",2020,56,"vac"],
+["In silico and in vitro prediction of new synthesized N-heterocyclic compounds as anti-SARS-CoV-2","HE Hashem, S Ahmad, A Kumer, YE Bakri","Scientific Reports 14 (1), 1152",2024,51,"drug"],
+["Immuno-informatics driven proteome-wide investigation revealed novel peptide-based vaccine targets against emerging multiple drug resistant Providencia stuartii","Y Asad, S Ahmad, T Rungrotmongkol, KE Ranaghan, SS Azam","Journal of Molecular Graphics and Modelling 80, 238-250",2018,51,"vac"],
+["Proteome-wide screening of potential vaccine targets against Brucella melitensis","M Malik, S Khan, A Ullah, M Hassan, M Haq, S Ahmad, AI Al-Harbi, …","Vaccines 11 (2), 263",2023,50,"vac"],
+["Towards a novel multi-epitopes chimeric vaccine for simulating strong immune responses and protection against Morganella morganii","A Ullah, S Ahmad, S Ismail, Z Afsheen, M Khurram, M Tahir ul Qamar, …","International Journal of Environmental Research and Public Health 18 (20), 10961",2021,50,"vac"],
+["Design of a multi-epitopes vaccine against hantaviruses: an immunoinformatics and molecular modelling approach","S Ismail, SW Abbasi, M Yousaf, S Ahmad, K Muhammad, Y Waheed","Vaccines 10 (3), 378",2022,49,"vac"],
+["Antiproliferative, antioxidant and binding mechanism analysis of prodigiosin from newly isolated radio-resistant Streptomyces sp. strain WMA-LM31","W Sajjad, S Ahmad, I Aziz, SS Azam, F Hasan, AA Shah","Molecular Biology Reports 45 (6), 1787-1798",2018,49,"drug"],
+["Global, regional, and national burden of diabetes from 1990 to 2021, with projections of prevalence to 2050","KL Ong, LK Stafford, SA McLaughlin, … GBD 2021 Diabetes Collaborators","The Lancet 402 (10397), 203-234",2023,6639,"gbd"],
+["Global burden of bacterial antimicrobial resistance 1990–2021: a systematic analysis with forecasts to 2050","M Naghavi, SE Vollset, KS Ikuta, … GBD 2021 AMR Collaborators","The Lancet 404 (10459), 1199-1226",2024,6512,"gbd"],
+["Global, regional, and national burden of disorders affecting the nervous system, 1990–2021","JD Steinmetz, KM Seeher, N Schiess, … GBD 2021 Nervous System Collaborators","The Lancet Neurology 23 (4), 344-381",2024,2990,"gbd"],
+["Global, regional, and national burden of stroke and its risk factors, 1990–2021","GBD 2021 Stroke Risk Factor Collaborators","The Lancet Neurology 23 (10), 973-1003",2024,2981,"gbd"],
+["Global mortality associated with 33 bacterial pathogens in 2019","KS Ikuta, LR Swetschinski, GR Aguilar, … GBD 2019 Antimicrobial Resistance Collaborators","The Lancet 400 (10369), 2221-2248",2022,2969,"gbd"],
+["Cancer incidence, mortality, years of life lost, years lived with disability, and DALYs for 29 cancer groups from 2010 to 2019","GBD 2019 Cancer Collaboration, JM Kocarnik, …","JAMA Oncology 8 (3), 420-444",2022,2624,"gbd"],
+["Global, regional, and national prevalence of adult overweight and obesity, 1990–2021, with forecasts to 2050","M Ng, E Gakidou, J Lo, … GBD 2021 Adult BMI Collaborators","The Lancet 405 (10481), 813-838",2025,1884,"gbd"],
+["Burden of disease scenarios for 204 countries and territories, 2022–2050","SE Vollset, HS Ababneh, YH Abate, … GBD 2021 Forecasting Collaborators","The Lancet",2024,1508,"gbd"],
+["Global burden of 288 causes of death and life expectancy decomposition in 204 countries and territories and 811 subnational locations, 1990–2021","M Naghavi, KL Ong, A Aali, … GBD 2021 Causes of Death Collaborators","The Lancet 403 (10440), 2100-2132",2024,1320,"gbd"],
+["The global burden of cancer attributable to risk factors, 2010–19","KB Tran, JJ Lang, K Compton, … GBD 2019 Cancer Risk Factors Collaborators","The Lancet 400 (10352), 563-591",2022,1230,"gbd"],
+["Global burden of chronic respiratory diseases and risk factors, 1990–2019","S Momtazmanesh, SS Moghaddam, SH Ghamari, …","eClinicalMedicine 59",2023,1159,"gbd"],
+["Global, regional, and national burden of hepatitis B, 1990–2019","BS Sheena, L Hiebert, H Han, …","The Lancet Gastroenterology & Hepatology 7 (9), 796-829",2022,1088,"gbd"],
+["Global burden of 292 causes of death in 204 countries and territories and 660 subnational locations, 1990–2023","GBD 2023 Causes of Death Collaborators","The Lancet 406 (10513), 1811-1872",2025,1033,"gbd"],
+["Global, regional, and national burden of chronic kidney disease in adults, 1990–2023","PB Mark, LK Stafford, ME Grams, …","The Lancet 406 (10518), 2461-2482",2025,951,"gbd"],
+["The global, regional, and national burden of cancer, 1990–2023, with forecasts to 2050","GBD 2023 Cancer Collaborators","The Lancet 406 (10512), 1565",2025,787,"gbd"],
+["Global, regional, and national age-sex-specific burden of diarrhoeal diseases, their risk factors, and aetiologies, 1990–2021","HH Kyu, A Vongpradith, RMV Dominguez, …","The Lancet Infectious Diseases 25 (5), 519-536",2025,419,"gbd"],
+["Global, regional, and national burden of HIV/AIDS, 1990–2021, and forecasts to 2050","A Carter, M Zhang, KH Tram, …","The Lancet HIV 11 (12), e807-e822",2024,337,"gbd"],
+["The state of health in Pakistan and its provinces and territories, 1990–2019","A Hafeez, WJ Dangel, SM Ostroff, …","The Lancet Global Health 11 (2), e229-e243",2023,256,"gbd"],
+["Global, regional, and national age-specific progress towards the 2020 milestones of the WHO End TB Strategy","JR Ledesma, J Ma, M Zhang, …","The Lancet Infectious Diseases 24 (7), 698-725",2024,225,"gbd"],
+["Global burden of lower respiratory infections and aetiologies, 1990–2023","SB Sirota, RG Bender, RMV Dominguez, …","The Lancet Infectious Diseases 26 (4), 343-361",2026,144,"gbd"]
+];
+const F=[11,3,22,1,19,2];
+const EXP=[
+["Assistant Professor of Microbiology, Bioinformatics & Biotechnology","Institute of Space Technology, Islamabad","Sep 2026 – present","Teaching microbiology, biotechnology, bioinformatics and computational biology.",1],
+["Associate Professor of Microbiology & Bioinformatics","Abasyn University, Peshawar","Mar 2025 – Aug 2026","Editor-in-Chief, Abasyn Journal of Life Sciences; supervised 54+ MPhil and co-supervised 2 PhD students."],
+["Postdoctoral Researcher, Microbial Informatics","State Key Laboratory of Microbial Metabolism, Shanghai Jiao Tong University","Mar 2024 – Jun 2026",""],
+["Faculty Member (non-resident) and Research Fellow","Lebanese American University, Beirut","Aug 2023 – Aug 2024","Department of Natural Sciences; teaching and international research collaboration."],
+["Postdoctoral Researcher","Foundation Medical College, Foundation University, Islamabad","2020 – 2021","In silico studies of COVID-19."],
+["Visiting Faculty","National Center for Bioinformatics, Quaid-i-Azam University","2019 – 2020","Pharmacoinformatics and bioinformatics computing."],
+["Visiting Research Fellow","Harvard Medical School / Massachusetts General Hospital, USA","Dec 2018 – May 2019","With Prof. Laurence Rahme: Pseudomonas aeruginosa burn-infection mouse models and Caco-2 invasion assays."],
+["Research Associate","Pakistan–United States S&T Cooperation Program","Aug 2017 – Aug 2018","Computational and wet-lab studies (grant Pak US/2017/360)."],
+["Visiting Faculty","Comwave Institute / Sarhad University, Islamabad","Oct 2016 – Oct 2018","Microbial pathogenesis, food and marine microbiology, genetic engineering, biochemistry."]
+];
+const EDU=[
+["Postdoctorate in Microbial Informatics","Shanghai Jiao Tong University, China","2024 – 2026",""],
+["PhD in Bioinformatics","Quaid-i-Azam University, Islamabad","2016 – 2020","Thesis: Deciphering the dynamics of therapeutic proteins from nosocomial pathogens."],
+["MPhil in Microbiology","Quaid-i-Azam University, Islamabad","2013 – 2015","Thesis: Phase-variable genes of restriction-modification systems in clinical H. pylori strains."],
+["BS (Hons) in Microbiology","University of Peshawar","2008 – 2012",""],
+["BS (Hons) in Computer Science","University of Peshawar","2022 – 2027, in progress",""]
+];
+const REC=[
+["Molecular design of novel mRNA and multiepitope subunit vaccines for H10N5 avian influenza A virus","Journal of Pharmaceutical Innovation 22(1):210",2027],
+["Harnessing Kruppel-like Factor 4 for glioblastoma immunotherapy: a multiepitope subunit vaccine design approach","Journal of Pharmaceutical Innovation 22(1):42",2027],
+["Neoantigen-based multi-epitope vaccine designing against glioblastoma using reverse vaccinology and immunoinformatic approaches","International Immunopharmacology 185:117015",2026],
+["Machine learning-guided drug repurposing identifies potential CDK1 inhibitors for glioblastoma","Computational Biology and Chemistry 109582",2026],
+["From quantum chemistry to dynamics: exploring potential inhibitors for Alongshan virus RdRp","Journal of Computational Biophysics and Chemistry 25(11):1731–1752",2026],
+["A chemoinformatic-biophysics based approach to identify novel anti-virulent compounds against Pseudomonas aeruginosa disulfide-bond protein A1","Journal of Biomolecular Structure and Dynamics 44(13):6158–6167",2026],
+["Multi-epitopes vaccine construct against Enterococcus casseliflavus via subtractive proteomics and biophysics","Journal of Pharmaceutical Innovation 21(6):607",2026],
+["Computational and in vitro evaluation of an oxazine-pyridine derivative from endophytic Alternaria alternata as a potential antifungal","World Journal of Microbiology and Biotechnology 42(12):680",2026],
+["SmartVax-Bp: an immunoinformatic guided multi-epitope vaccine blueprint against Burkholderia pseudomallei","Probiotics and Antimicrobial Proteins",2026],
+["Multiepitope-based peptide vaccine against A35R glycoprotein and E8L membrane protein of monkeypox virus","Biology (MDPI)",2026]
+];
+const TK=[
+["Dec 11–13, 2026 · ICBAI, China","Pangenome Analyzer: an integrated platform for automated bacterial pan-genome analysis","Presenter"],
+["Dec 2026 · C-BICS, Islamabad","Pangenome Analyzer: an integrated platform for automated bacterial pan-genome analysis","Oral presentation"],
+["Nov 7, 2026 · C-BICS 2026, Capital University of Science and Technology, Islamabad","Session chair, plus posters on PAKBAC-GENODB (Pakistan bacterial genomic intelligence database), PepTox (AI toxicity prediction for therapeutic peptides) and deep-learning blood-brain barrier permeability prediction","Session chair · 3 posters with students"],
+["Oct 23–25, 2026 · ICAAD·26, Selçuk University, Konya, Türkiye","Cracking PTPN13: AI-driven and machine learning-guided discovery of novel therapeutic leads for colorectal cancer","Paper"]
+];
+const tl=a=>a.map(e=>`<li${e[4]?' class="now"':''}><b>${esc(e[0])}</b><span class="w">${esc(e[1])}</span><small>${esc(e[2])}</small>${e[3]?`<p>${esc(e[3])}</p>`:''}</li>`).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=t=>'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+t+'"');
+const au=a=>esc(a).replace(/S Ahmad/g,'<span class="me">S Ahmad</span>');
+const lab={vac:'Vaccine',drug:'Drug discovery',gbd:'Disease burden'};
+document.getElementById('feat').innerHTML=F.map(i=>{const p=P[i];return`<a href="${url(p[0])}"><small>${lab[p[5]]} · ${p[3]}</small><h3>${esc(p[0])}</h3><small>${esc(p[2].split(/ \d/)[0])}</small><div class="n">${p[4].toLocaleString()} <small>citations</small></div></a>`}).join('');
+document.getElementById('exp').innerHTML=tl(EXP);
+document.getElementById('edu').innerHTML=tl(EDU);
+document.getElementById('rec').innerHTML=REC.map(r=>`<li><a href="${url(r[0])}">${esc(r[0])}</a><small><i>${esc(r[1])}</i> · ${r[2]}</small></li>`).join('');
+document.getElementById('tk').innerHTML=TK.map(t=>`<div><small>${esc(t[0])}</small><b>${esc(t[1])}</b><small>${esc(t[2])}</small></div>`).join('');
+const LV=[["phd","PhD"],["ms","Master"],["bs","BS"],["int","Internee"]];
+const ST=[
+{lv:"ms",name:"Farhan Shoukat",photo:"farhan.jpg",dept:"MS Biotechnology",reg:"261511001",prev:"In silico identification and characterization of putative antimicrobial peptides (AMPs) from Morchella esculenta",cur:"Structure-based computational and experimental discovery of novel selective PKMYT1 inhibitors through integrated molecular modeling, virtual screening, molecular dynamics, machine learning, and biological validation"},
+{lv:"ms",name:"Shamaim-e-Saher",photo:"shamaim.jpg",dept:"MS Biotechnology",reg:"261511002",prev:"In silico identification and characterization of putative antimicrobial peptides (AMPs) from Morchella esculenta",cur:"Structure-based discovery of Helicobacter pylori thiol peroxidase (HpTpx) inhibitors"},
+{lv:"ms",name:"Hamad Ahmad",photo:"hamad.jpg",dept:"MS Biotechnology",reg:"261511003",prev:"In silico identification and characterization of putative antimicrobial peptides (AMPs) from Morchella esculenta",cur:"Structure-, dynamics- and explainable AI-guided discovery of small-molecule inhibitors targeting the RNA-dependent RNA polymerase of Ebinur Lake virus"},
+{lv:"phd",name:"Junaid Qayum",photo:"junaid.jpg",dept:"PhD Scholar",reg:"261521002",prev:"Identification of candidate pathogenic variants in Pakistani families inheriting congenital stationary night blindness",cur:"Bioinformatic characterization of novel T2DM-associated gene variants and therapeutic modulation via bioactive-compound-loaded injectable mesoporous bio-silica nanoparticles targeting the Wnt/β-catenin–TCF7L2 pathway for pancreatic β-cell restoration and diabetic wound healing",intern:{role:"Research Internee",when:"3 Jun 2024 – 31 Aug 2024",where:"Dr. Panjwani Center for Molecular Medicine and Drug Research (PCMD), International Center for Chemical and Biological Sciences (ICCBS), University of Karachi",did:"Breast tumour analysis including liquid biopsy, DNA extraction (CTAB method), RNA extraction (TRIzol method), gradient PCR, electrophoresis and next-generation sequencing (NGS)."}}
+];
+const tabs=document.getElementById('stabs'),panel=document.getElementById('spanel');
+tabs.innerHTML=LV.map(([k,n])=>`<button role="tab" id="t-${k}" data-k="${k}" aria-controls="spanel" aria-selected="false" tabindex="-1">${n}<span>${ST.filter(s=>s.lv===k).length}</span></button>`).join('');
+const tb=[...tabs.querySelectorAll('button')];
+function showLv(k,focus){tb.forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
+panel.setAttribute('aria-labelledby','t-'+k);
+const r=ST.filter(s=>s.lv===k),nm=LV.find(l=>l[0]===k)[1];
+panel.innerHTML=r.length?'<div class="stu">'+r.map(s=>`<article class="sc"><img src="${esc(s.photo)}" alt="Photo of ${esc(s.name)}" width="132" height="132" loading="lazy"><div><h3>${esc(s.name)}</h3><div class="dp">${esc(s.dept)}</div><div class="rg">Reg. no. ${esc(s.reg)}</div><dl>${s.cur?`<div><dt>Current research</dt><dd class="cur">${esc(s.cur)}</dd></div>`:''}${s.prev?`<div><dt>Previous research</dt><dd>${esc(s.prev)}</dd></div>`:''}${s.intern?`<div><dt>Internship</dt><dd><b>${esc(s.intern.role)}</b>, ${esc(s.intern.when)}<br>${esc(s.intern.where)}<span style="display:block;color:var(--mute);font-size:14.5px;margin-top:4px">${esc(s.intern.did)}</span></dd></div>`:''}</dl></div></article>`).join('')+'</div>':`<div class="empty">${nm} student profiles will be added soon.</div>`}
+tb.forEach((b,i)=>{b.addEventListener('click',()=>showLv(b.dataset.k));b.addEventListener('keydown',e=>{let j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tb.length-1:null;if(j===null)return;e.preventDefault();showLv(tb[(j+tb.length)%tb.length].dataset.k,true)})});
+showLv((LV.find(([k])=>ST.some(s=>s.lv===k))||LV[0])[0]);
+let f='all';
+const q=document.getElementById('q'),L=document.getElementById('list'),C=document.getElementById('count');
+function draw(){const s=q.value.trim().toLowerCase();const r=P.filter(p=>(f==='all'||p[5]===f)&&(!s||(p[0]+' '+p[1]+' '+p[2]).toLowerCase().includes(s))).sort((a,b)=>b[4]-a[4]);
+C.textContent=r.length+' of '+P.length+' listed papers';
+L.innerHTML=r.map(p=>`<li><div><a href="${url(p[0])}">${esc(p[0])}</a><div class="m">${au(p[1])}</div><div class="m"><i>${esc(p[2])}</i> · ${p[3]}</div></div><div class="c">${p[4].toLocaleString()}<small>cited</small></div></li>`).join('')||'<li><div class="m">No papers match that search.</div></li>'}
+document.querySelectorAll('.ctrl button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.ctrl button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+q.addEventListener('input',draw);
+draw();
+}
+</script>
+</body>
+</html>
