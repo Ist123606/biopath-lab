@@ -247,7 +247,7 @@ h3.sub{font-size:22px}
   <div id="spanel" role="tabpanel"></div>
 </div></section>
 
-<style>.collab{padding-top:0}.collab .stu{grid-template-columns:1fr}.collab .rg{line-height:1.45}</style>
+<style>.collab{padding-top:0}.collab .stu{grid-template-columns:1fr}.collab .rg{line-height:1.45}.ini{width:132px;height:132px;border-radius:14px;border:3px solid var(--mint);background:var(--deep);color:var(--mint);display:grid;place-items:center;font:700 40px Sora,Inter,sans-serif}@media(max-width:560px){.ini{width:104px;height:104px;font-size:32px}}</style>
 <section class="collab" id="collaborators"><div class="wrap">
   <h2>Collaborators</h2>
   <p class="lead">National and international researchers who work with BioPath Analytics Lab.</p>
@@ -508,7 +508,11 @@ const CL=[["nat","National"],["intl","International"]];
 const CO=[
 {lv:"nat",name:"Dr. Faisal Ahmad",photo:"faisal.jpg",role:"Assistant Professor of Bioinformatics",org:"National University of Medical Sciences (NUMS), Rawalpindi, Pakistan",
 bio:["Dr. Faisal Ahmad specializes in bioinformatics and computational biology. His research focuses on molecular modeling, integrative data analytics, and computational approaches in health and life sciences. As a Consultant Bioinformatician, he contributed to an mRNA vaccine project at NIH Pakistan under the World Health Organization (WHO).","His expertise spans mRNA vaccine development, multi-omics, next-generation sequencing (NGS) analysis, molecular dynamics simulations, AMR bioburden analysis, cancer genomics, and advanced bioinformatics workflows. He has collaborated with WHO, the Fleming Fund, Georgia Institute of Technology (USA), and the University of Maryland (USA).","He has authored over 58 peer-reviewed international publications, with a cumulative impact factor exceeding 800, 1,061+ citations, and an H-index of 16."],
-ints:["Computer-aided drug design (CADD)","Molecular dynamics (MD) simulations","Reverse vaccinology","NGS data analysis"]}
+ints:["Computer-aided drug design (CADD)","Molecular dynamics (MD) simulations","Reverse vaccinology","NGS data analysis"]},
+{lv:"intl",name:"Prof. Dong-Qing Wei",initials:"DW",role:"Tenured Professor of Bioinformatics",org:"State Key Laboratory of Microbial Metabolism, Shanghai Jiao Tong University, Shanghai, China",
+bio:["Prof. Dong-Qing Wei has been a tenured professor at Shanghai Jiao Tong University since 2006, in the Department of Bioinformatics and Biostatistics. He is also an adjunct professor at Pengcheng National Laboratory and an external member of the Centre for Research in Molecular Modeling, Concordia University, Canada. He completed his PhD at the University of Puerto Rico and postdoctoral training at the University of British Columbia.","He is a Fellow of the Royal Society of Chemistry (since 2022) and Editor-in-Chief of Interdisciplinary Sciences: Computational Life Sciences, Current Computer-Aided Drug Design, and Computational Biomedicine. The University of Lahore, Pakistan, conferred an honorary professorship on him in 2024.","His November 2025 CV reports 19,729 citations and an h-index of 75 on Google Scholar."],
+ints:["AI-driven drug discovery","Molecular dynamics simulations","Computer-aided drug design","Structural bioinformatics","Vaccine and neoantigen design"],
+link:"https://scholar.google.com/citations?user=1rLPRzIAAAAJ"}
 ];
 const ct=document.getElementById('ctabs'),cp=document.getElementById('cpanel');
 ct.innerHTML=CL.map(([k,n])=>`<button role="tab" id="c-${k}" data-k="${k}" aria-controls="cpanel" aria-selected="false" tabindex="-1">${n}<span>${CO.filter(s=>s.lv===k).length}</span></button>`).join('');
@@ -516,7 +520,7 @@ const cb=[...ct.querySelectorAll('button')];
 function showCo(k,focus){cb.forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
 cp.setAttribute('aria-labelledby','c-'+k);
 const r=CO.filter(s=>s.lv===k),nm=CL.find(l=>l[0]===k)[1];
-cp.innerHTML=r.length?'<div class="stu">'+r.map(s=>`<article class="sc"><img src="${esc(s.photo)}" alt="Photo of ${esc(s.name)}" width="132" height="132" loading="lazy"><div><h3>${esc(s.name)}</h3><div class="dp">${esc(s.role)}</div><div class="rg">${esc(s.org)}</div><dl><div><dt>Profile</dt>${s.bio.map(p=>`<dd style="margin-bottom:8px">${esc(p)}</dd>`).join('')}</div><div><dt>Research interests</dt><dd class="cur">${s.ints.map(esc).join(' · ')}</dd></div></dl></div></article>`).join('')+'</div>':`<div class="empty">${nm} collaborator profiles will be added soon.</div>`}
+cp.innerHTML=r.length?'<div class="stu">'+r.map(s=>`<article class="sc">${s.photo?`<img src="${esc(s.photo)}" alt="Photo of ${esc(s.name)}" width="132" height="132" loading="lazy">`:`<div class="ini" aria-hidden="true">${esc(s.initials)}</div>`}<div><h3>${esc(s.name)}</h3><div class="dp">${esc(s.role)}</div><div class="rg">${esc(s.org)}</div><dl><div><dt>Profile</dt>${s.bio.map(p=>`<dd style="margin-bottom:8px">${esc(p)}</dd>`).join('')}</div><div><dt>Research interests</dt><dd class="cur">${s.ints.map(esc).join(' · ')}</dd></div>${s.link?`<div><dt>Publications</dt><dd><a href="${esc(s.link)}">Google Scholar profile</a></dd></div>`:''}</dl></div></article>`).join('')+'</div>':`<div class="empty">${nm} collaborator profiles will be added soon.</div>`}
 cb.forEach((b,i)=>{b.addEventListener('click',()=>showCo(b.dataset.k));b.addEventListener('keydown',e=>{let j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?cb.length-1:null;if(j===null)return;e.preventDefault();showCo(cb[(j+cb.length)%cb.length].dataset.k,true)})});
 showCo('nat');
 let f='all';
